@@ -1,0 +1,65 @@
+def encrypt(text, shift):
+    result = ""  # Stores the final encrypted message
+
+    for c in text:  # Loop through each character in the message
+
+        if c.isalpha():  
+            # isalpha() checks if the character is a letter (A-Z or a-z)
+            # Only want to shift letters, not spaces or symbols
+
+            # Determine if the letter is uppercase or lowercase
+            if c.isupper():
+                shift_base = ord('A')  # ASCII value for 'A' (65)
+            else:
+                shift_base = ord('a')  # ASCII value for 'a' (97)
+
+            # Core encryption formula:
+            # 1. ord(c) - shift_base → convert letter to 0–25 range
+            # 2. + shift → apply the shift
+            # 3. % 26 → wrap around alphabet (Z → A)
+            # 4. + shift_base → convert back to ASCII range
+            new_char = chr((ord(c) - shift_base + shift) % 26 + shift_base)
+
+            result += new_char  # Add encrypted character to result
+
+        else:
+            # If it's not a letter (space, number, symbol), keep it unchanged
+            result += c
+
+    return result  # Send back the encrypted message
+
+
+def decrypt(text, shift):
+    # Instead of rewriting everything, reuses encrypt
+    # Using -shift reverses the encryption
+    return encrypt(text, -shift)
+
+
+# Main program loop (runs until user decides to stop)
+while True:
+    choice = input("Encrypt or Decrypt? (e/d): ").lower()
+    # .lower() makes input lowercase so "E" and "e" are treated the same
+
+    text = input("Enter your message: ")
+
+    # Try to convert input to an integer
+    try:
+        shift = int(input("Enter a shift number: "))
+    except ValueError:
+        # If user enters something like "abc", this prevents a crash
+        print("Please enter a valid number.\n")
+        continue  # Restart the loop
+
+    if choice == "e":
+        print("Encrypted message:", encrypt(text, shift))
+
+    elif choice == "d":
+        print("Decrypted message:", decrypt(text, shift))
+
+    else:
+        print("Invalid choice. Use 'e' or 'd'.")
+
+    # Ask user if they want to try again
+    again = input("Try again? (y/n): ").lower()
+    if again != "y":
+        break  # Exit the loop and end the program
